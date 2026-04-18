@@ -1,0 +1,15 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="using:ModulEkz.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ModulEkz.Views.LoginView"
+             x:DataType="viewmodels:LoginViewModel">
+  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+      <TextBox Text="{Binding Login}" Width="200" Watermark="Введите логин"/>
+      <TextBox Text="{Binding Password}" Width="200" Watermark="Введите логин"/>
+      <Button Content="Войти" Command="{Binding Enter}" Width="200" HorizontalContentAlignment="Center"/>
+      <TextBlock Text="{Binding Message}" Foreground="Red"/>
+  </StackPanel>
+</UserControl>

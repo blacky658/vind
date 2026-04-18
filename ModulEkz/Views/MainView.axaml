@@ -1,0 +1,34 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="using:ModulEkz.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ModulEkz.Views.MainView"
+             x:DataType="viewmodels:MainViewModel">
+    <DockPanel Margin="10">
+        <!-- Верхняя панель -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10" Spacing="10">
+            <TextBlock Text="Список пользователей" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding SearchText}" Watermark="Поиск..." Width="200"/>
+            <ComboBox ItemsSource="{Binding SortOptions}"
+                      SelectedItem="{Binding SelectedSortOption}"
+                      Width="150"/>
+        </StackPanel>
+
+        <!-- Простой список пользователей -->
+        <ListBox ItemsSource="{Binding Users}"
+                 SelectedItem="{Binding Selecteduser}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding FullName}" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Email}" Foreground="Gray"/>
+                        <TextBlock Text="{Binding Role.Name}"/>
+                        <TextBlock Text="{Binding Phone}" Foreground="DarkGreen"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</UserControl>
